@@ -2,11 +2,11 @@ While we were busy re-inventing the wheel, we did have a look around for other s
 
 An Evaluation of Location Encoding Systems
 ==========================================
-:toc:
-:toc-placement: preamble
-:icons:
+   :toc:
+   :toc-placement: preamble
+   :icons:
 
-== Abstract
+   == Abstract
 
 Vast areas of the world are poorly addressed <<farvacque>>, making most modern location based services unable to function properly. Latitude and longitude can identify those locations lacking proper naming attributes, however they are hard to remember and represent a completely different location when their values are swapped, because we can not agree on (latitude,longitude) vs (longitude,latitude) same as we can't agree on almost anything with two choices, case in point driving on the left or the right side of the road.
 A single value for this pair of numbers will solve this problem, and not only. It can be used as a single Post Code or Address in a place where neither exist yet, and will make storing and manipulating such information more efficient.
