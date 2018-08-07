@@ -208,6 +208,8 @@ Another issue they also point out is with the non-contiguous character set they 
 
 The nice thing about plus codes is that they can be encoded and decoded offline and their algorithm is in the public domain. We adopted the same for our geocode system.
 
+== [Geocode](https://github.com/eruci/geocode/wiki/Geocode)
+This is simply a base 36 encoding of latitude,longitude values into a single number. Yet, it is shorter that all aforementioned systems, more accurate and preserves point properties.
 
 [bibliography]
 == References
