@@ -24,11 +24,13 @@ Generally the requirements for a geocode system are:
  * A geocode should represent a unique latitude,longitude pair up to the 5th decimal point.
  * Computing a geocode should not cause loss of information contained in the original latitude,longitude representation.
  * A geocode should represent a point up to an acceptable max error contained in the latitude,longitude representation. (1 meter in our case)
- 
+ * There are 513 trillion latitude,longitude points limited to the 5th decimal, if we allow latitude range to be [90.00000,-90.00000] and longitude [180.00000,-180.00000]. That, is the problem space. In theory we can not represent each such point with an alphabet of 36 alphanumeric numbers with less than 10 digits. So, that's what we are aiming for with geocode.
  * A geocode should be deterministically generated offline via a simple algorithm that can be widely adopted. 
+ * Our implementation will prioritize these requirements.
 
-
-Some implementations also work around requirements such as: "Codes should not contain easily confused characters or generate dirty words in any language". We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. One can not easily account for all the different nuances of the thousands of human languages and dialects, removing vowels from the alphabet does not remove the possibility of spelling such a word. So, we'll just let them be.
+Some implementations also work around requirements such as: "Codes should not contain easily confused characters or generate dirty words in any language"<<PlusCodes>>. 
+We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. 
+One can not easily account for all the different nuances of the thousands of human languages and dialects, removing vowels from the alphabet does not remove the possibility of spelling such a word. So, we'll just let them be.
 
 After all, dirty is not a dirty word.
  
@@ -38,11 +40,12 @@ After all, dirty is not a dirty word.
 
 
 
-== Latitude and Longitude or Longitude and Latitude - as you like
+== Latitude and Longitude or Longitude and Latitude 
 
 Latitude and Longitude are signed decimal numbers, generally displayed up to the 6th or 5th decimal place, depending on the application.
 
-<<geoaccuracy>>
+According to <<geoaccuracy>>:
+
 The sixth decimal place is worth up to 0.11 m: you can use this for laying out structures in detail, for designing landscapes, building roads. It should be more than good enough for tracking movements of glaciers and rivers. This can be achieved by taking painstaking measures with GPS, such as differentially corrected GPS.
 
 The fifth decimal place is worth up to 1.1 m: it distinguishes small trees from each other. Accuracy to this level with commercial GPS units can only be achieved with differential correction.
@@ -52,16 +55,17 @@ For geocodes, a latitude,longitude pair of numbers up to the 5th decimal place w
 
 == Geohash
 
-Geohash codes represent areas. Truncating a code reduces the precision, expanding the area with the expanded area containing the original point. This is a nice feature of the geohash algorithm. 
+Geohash codes represent areas. Truncating a code reduces the precision, expanding the area with the expanded area containing the original point. This is a nice feature of the geohash algorithm which the geocode does not have. 
 
-There are many shortcommings however. Many edge cases will cause points within a meter of each other to have completely different Geohashes. 
+There are many geohash shortcommings however. Edge cases will cause points within a meter of each other to have completely different Geohashes. 
+
 For example Geohashes of (45.00001,-64.36000) and (44.99999,-64.36000) are f840p2n2p3 and dxfpzryrzq respectively, although the points are only 1 meter appart. (see http://geohash.org/f840p2n2p3  and http://geohash.org/dxfpzryrzq )
 
 Our algorithm solves this problem with Geocodes at borderline areas sharing most of the significant digits.
    * (45.00001,-64.36000) -> 2QGD21BLIJ
    * (44.99999,-64.36000) -> 2QGD21C09J
 
-Another problem with Geohashes is that the hash code depends on the number of decimal places of the coordinates. We solve this issue by formatting the coordinates to the fifth decimal place.
+Another problem with Geohashes is that the hash code depends on the number of decimal places of the coordinates. This leads to long geohashes such as: http://geohash.org/eyckqv01zy2v. We solve this issue by formatting the coordinates to the fifth decimal place. The equivalent geocode is: 33DYVUXI2O
 
 Geohashes do not guarantee a one-to-one mapping, one of the requirements mentioned above. For eg "c216ne4" and "c216new" (and others) all decode to (45.37 -121.7). 
 
@@ -69,17 +73,18 @@ Of all the systems we have evaluated the Geohash system is the most similar to o
 
 Geohashes may spell out dirty words and contain easily confused digits (digits "0" and "1" with a similar appearance to "0" and "I") - our Geocode system has the same "problem".
 
-Geohash uses a binary algorithm and Geocode does too, but our algorithm does not apply the binary algorithm directly to the latitude,longitude values, but rather to two linear curves generated by the latitude,longitude values. This solves the Geohash problem of discontinuities at latitude and longitude 0.
+Geohash uses a binary algorithm and Geocode does too, but our algorithm does not apply the binary algorithm directly to the latitude,longitude values, but rather to two linear curves generated by the latitude,longitude values. This solves the Geohash problem of discontinuities at latitude and longitude 0 as well as other edge cases like the one above.
 
-In short Geocode is the same or shorted length than a Geohash, avoiding many of the Geohash pitfalls, but not allowing for truncation. Another difference is that Geohashes define rectangular areas, while Geocodes define single points with a higher precision than a similar length Geohash.
+In short, Geocode is the same or of shorter length than a Geohash, avoiding many of the Geohash pitfalls, but not allowing for truncation. Another difference is that Geohashes define rectangular areas, while Geocodes define single points with a higher precision than a similar length Geohash.
 
-There are other versions of the Geohash algorithm such as Geohash-36 (which is longer than the standard Geohash codes, but allows for encoding more information - such as elevation, a feature also present in the Geocode system.
+There are other versions of the Geohash algorithm such as Geohash-36. They also have the same shortcommings as the main algorithm.
+
 
 == MapCode
 
 MapCode codes are similar to Geocodes in the sense that they similar in length, represent points and cannot be truncated. 
 
-The MapCode system has a few shortcommings, including some obvious ones.
+The MapCode system has accuracy problems though.
 
 An example MapCode looks like this: NB	VXWL.5Y84 
 
@@ -92,7 +97,7 @@ Note: The location also has mapcodes for other territories.
 
 This is clearly a problem, not to mention the fact that the location in question is not in New Brunswick, but in the middle of Nova Scotia.
 
-MapCode also supports non-ASCII character sets, but that is mostly a bug than a feature, as this can further enhance the ambiguity of MapCodes.
+MapCode also supports non-ASCII character sets, but that is more a bug than a feature, as this can further enhance the ambiguity of MapCodes.
 
 
 == Open Post Code
