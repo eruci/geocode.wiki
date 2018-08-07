@@ -189,7 +189,7 @@ information such as contact details, photos etc in addition to the location.
 
 == Plus Codes
 
-Plus Codes (also known as Open Location Codes) are a product of Google engineers <<plcg>> who love the use of the plus sign in inventions that will be hopefully more popular than Google+Plus.
+Plus Codes (also known as Open Location Codes) is Google supported <<plcg>> system.
 
 Plus Codes are 10 to 11 characters long for a grid accuracy of 14x14 meters. Or 12-14 characters long for higher accuracy of 3x3 meters.
 They can be shortened by appending the city name next to the code (within 50km of the place), in which case the code becomes 7 characters long plus the length of the city name for the total length of the plus code.
