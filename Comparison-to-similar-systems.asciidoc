@@ -8,25 +8,27 @@ An Evaluation of Location Encoding Systems
 
 == Abstract
 
-Vast areas of the world are poorly addressed <<farvacque>>, making modern location based services unable to function properly. Latitude and longitude can identify those locations lacking proper naming attributes, however they are hard to remember and represent a completely different location when their values are swapped, because we can not agree on (latitude,longitude) vs (longitude,latitude) same as we can't agree on almost anything with two choices, case in point driving on the left or the right side of the road.
-A single value for this pair of numbers will solve this problem, and not only. It can be used as a single Post Code or Address in a place where neither exist yet, and will make storing and manipulating such information more efficient.
+Vast areas of the world are poorly addressed <<farvacque>>. Latitude and longitude can identify those locations lacking address attributes, however they are hard to remember and represent a completely different location when their values are swapped, because we can not agree on (latitude,longitude) vs (longitude,latitude) same as we can't agree on almost anything with two choices, case in point driving on the left or the right side of the road.
+A single number for this pair of numbers will go a long way toward addressing this problem, and not only. 
+It can be used as a single Post Code or Address in a place where neither exist, and will also make storing and manipulating location information more efficient.
 
-The rest of this document goes over some existing solutions and compares them to our system.
+The rest of this document goes over some existing solutions and compares them to our geocode system.
 
-== How should a geolocation encoding system (geocode) look like?
+== How should a geolocation encoding system (geocode) be?
 
-Generally the requirements for a geocode are:
+Generally the requirements for a geocode system are:
 
  * Geocodes must be as short as possible. (to be memorized, or save space when stored in a database, or just because they look better this way.) We believe we have come up with the shortest geocode possible for our use case.
- * A Geocode must preserve the location proximity information of its corresponding latitude,longitude. (To give context)
+ * A Geocode must preserve the location proximity information of its corresponding latitude,longitude. (To give context, latitude,longitude pairs that are geographically close, should correspond to geocodes with many significant digits in common)
  * A place should have only one geocode. (Obviously)
  * A geocode should represent a unique latitude,longitude pair up to the 5th decimal point.
- * A geocode should not cause loss of information contained in the original latitude,longitude representation.
- * A geocode should represent a point up to an acceptable max error. (1 meter in our case)
+ * Computing a geocode should not cause loss of information contained in the original latitude,longitude representation.
+ * A geocode should represent a point up to an acceptable max error contained in the latitude,longitude representation. (1 meter in our case)
+ 
  * A geocode should be deterministically generated offline via a simple algorithm that can be widely adopted. 
 
 
-Some implementations also work around requirements such as Codes should not contain easily confused characters or generate swearwords in any language. We do not take such requirement into serious account. Easily confused characters can be easily distinguished in the online world, and as to the swearwords - we do not care. After all, dirty is not a dirty word.
+Some implementations also work around requirements such as Codes should not contain easily confused characters or generate dirty words in any language. We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. After all, dirty is not a dirty word.
 
 
  
@@ -36,15 +38,15 @@ Some implementations also work around requirements such as Codes should not cont
 
 
 
-== Latitude and longitude or Longitude and Latitude - whichever you prefer
+== Latitude and Longitude or Longitude and Latitude - as you like
 
-Latitude and longitude are signed decimal numbers with different ranges. The order in which they are used matters - if reversed, they will represent a different location (on the opposite side of the earth).
+Latitude and Longitude are signed decimal numbers, generally displayed up to the 6th or 5th decimal place, depending on the application.
 
 The sixth decimal place is worth up to 0.11 m: you can use this for laying out structures in detail, for designing landscapes, building roads. It should be more than good enough for tracking movements of glaciers and rivers. This can be achieved by taking painstaking measures with GPS, such as differentially corrected GPS.
 
 The fifth decimal place is worth up to 1.1 m: it distinguishes small trees from each other. Accuracy to this level with commercial GPS units can only be achieved with differential correction.
 
-For geolocation codes, a latitude,longitude pair of numbers with accuracy up to the 5th decimal place is therefore quite sufficient.
+For geolocation codes, a latitude,longitude pair of numbers up to the 5th decimal place will suffice.
 
 
 == Geohash
