@@ -18,7 +18,7 @@ Now let's go over some existing solutions and compare them to our geocode system
 
 Generally the requirements for a geocode system are:
 
- * Geocodes must be as short as possible. (to be memorized, or save space when stored in a database, or just because they look better this way.) We believe we have come up with the shortest geocode possible for our use case.
+ * Geocodes must be as short as possible. (to be memorized, or save space when stored in a database.) We believe we have come up with the shortest geocode possible for our use case.
  * A Geocode must preserve the location proximity information of its corresponding latitude,longitude. (To give context, latitude,longitude pairs that are geographically close, should correspond to geocodes with many significant digits in common)
  * A place should have only one geocode. (Obviously)
  * A geocode should represent a unique latitude,longitude pair up to the 5th decimal point.
