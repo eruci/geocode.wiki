@@ -79,12 +79,13 @@ There are other versions of the Geohash algorithm such as Geohash-36 (which is l
 
 MapCode codes are similar to Geocodes in the sense that they similar in length, represent points and cannot be truncated. 
 
-The MapCode system has a few shortcommings though, in that although they can be defined globally or within a containing territory, to decode the identifiers, a data file needs to be maintained and distributed. The identifiers are mostly ISO-3166 codes for the territory names which can lead to issues in disputed areas. Not all territory names are unique and the recommendation is to use a country-state (e.g., "US-AL") identifier in these cases.
+The MapCode system has a few shortcommings, including some obvious ones.
 
-An example MapCode looks like this: 
+An example MapCode looks like this: NB	VXWL.5Y84 
 
+In many cases though, the MapCode identifies the wrong province/country name causing ambiguities. 
 
-In many cases though, the MapCode identifies the wrong province/country name causing ambiguities. For example: (45.00001,-64.36000) on http://www.mapcode.com/getcoords.html?Submit=Interactive+map gives the MapCode as Context: New Brunswick V81.2LD or alternative mapcodes in New Brunswick 
+For example: (45.00001,-64.36000) on http://www.mapcode.com/getcoords.html?Submit=Interactive+map gives the MapCode as Context: New Brunswick V81.2LD or alternative mapcodes in New Brunswick 
 NB	8VGR.S6V	
 NB	VXWL.5Y84	
 Note: The location also has mapcodes for other territories.
