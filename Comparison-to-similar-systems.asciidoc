@@ -1,4 +1,4 @@
-While we were busy re-inventing the wheel, we did have a look around for other geocode systems and even took a few for a spin  - Revisited from <<plus-codes>>.
+While we were busy re-inventing the wheel, we did have a look around for other geocode systems and even took a few for a spin  - Revisited from <<PlusCodes>>.
 
 An Evaluation of Location Encoding Systems
 ==========================================
@@ -255,4 +255,4 @@ receivers, the compact eTrex series, was introduced in 2000". In Wikipedia.
 
 - [[[geoaccuracy]]] How many digits or latitude,longitude https://gis.stackexchange.com/questions/8650/measuring-accuracy-of-latitude-and-longitude
 
-- [[[plus-codes]]] https://github.com/google/open-location-code/wiki/Evaluation-of-Location-Encoding-Systems
+- [[[PlusCodes]]] https://github.com/google/open-location-code/wiki/Evaluation-of-Location-Encoding-Systems
