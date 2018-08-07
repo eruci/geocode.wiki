@@ -14,7 +14,7 @@ It can be used as a single Post Code or Address in a place where neither exist, 
 
 Now let's go over some existing solutions and compare them to our geocode system.
 
-== How should a geolocation encoding system (geocode) be?
+== How should a geolocation code (geocode) be?
 
 Generally the requirements for a geocode system are:
 
