@@ -206,7 +206,7 @@ Plus codes do address this issue by adding a few more digits to the code, but th
 
 Another issue they also point out is with the non-contiguous character set they use. Manually comparing codes is difficult, as one has to remember whether there are characters between 9 and C in order to tell if 8FV9 is next to 8FVC
 
-The nice thing about plus codes is that they can be encoded and decoded offline and their algorithm is in the public domain.
+The nice thing about plus codes is that they can be encoded and decoded offline and their algorithm is in the public domain. We adopted the same for our geocode system.
 
 
 [bibliography]
