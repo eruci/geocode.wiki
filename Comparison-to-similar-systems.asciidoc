@@ -42,6 +42,7 @@ Some implementations also work around requirements such as Codes should not cont
 
 Latitude and Longitude are signed decimal numbers, generally displayed up to the 6th or 5th decimal place, depending on the application.
 
+<<geoaccuracy>>
 The sixth decimal place is worth up to 0.11 m: you can use this for laying out structures in detail, for designing landscapes, building roads. It should be more than good enough for tracking movements of glaciers and rivers. This can be achieved by taking painstaking measures with GPS, such as differentially corrected GPS.
 
 The fifth decimal place is worth up to 1.1 m: it distinguishes small trees from each other. Accuracy to this level with commercial GPS units can only be achieved with differential correction.
@@ -291,3 +292,5 @@ receivers, the compact eTrex series, was introduced in 2000". In Wikipedia.
 - [[[plc]]] Plus Codes from http://plus.codes
 
 - [[[plcg]]] Google Maps silently rolls out plus codes, a new addressing system from https://www.geospatialworld.net/blogs/google-maps-plus-codes-addressing-system/
+
+- [[[geoaccuracy]]] How many digits or latitude,longitude https://gis.stackexchange.com/questions/8650/measuring-accuracy-of-latitude-and-longitude
