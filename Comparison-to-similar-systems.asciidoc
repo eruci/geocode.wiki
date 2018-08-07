@@ -103,21 +103,7 @@ MapCode also supports non-ASCII character sets, but that is more a bug than a fe
 == Open Post Code
 
 Open Post Codes <<openpostcode-site>> can be defined globally or within a containing country
-<<openpostcode>>. The global codes are a similar length to Open Location
-Codes, but codes defined within a country are shorter than full Open
-Location Codes, and a similar length to short Open Location Codes.
-
-Four countries are defined: Ireland, Hong Kong, Yemen and India. 
-
-Every location on the planet has a global code. Locations within the
-countries where Open Post Code has been defined also have a local code.
-These codes are completely dissimilar. For example, the global code
-"942G85NLMX" is the same place as the Ireland code "JKQQQXPG". If a global
-code is mistakenly entered as a country code, it will be valid but decode to
-a different location, and vice versa. The area and aspect ratio of a global
-code is not the same as the local code for the same coordinates, or a local
-code in another country, since it is a result of the aspect ratio used to
-enclose the country.
+<<openpostcode>>. 
 
 Open Post Codes decode to an area, and when truncated, expand the area. Open
 Post Codes can be truncated a single character at a time.
