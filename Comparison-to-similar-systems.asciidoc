@@ -28,7 +28,7 @@ Generally the requirements for a geocode system are:
  * A geocode should be deterministically generated offline via a simple algorithm that can be widely adopted. 
 
 
-Some implementations also work around requirements such as Codes should not contain easily confused characters or generate dirty words in any language. We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. After all, dirty is not a dirty word.
+Some implementations also work around requirements such as: "Codes should not contain easily confused characters or generate dirty words in any language". We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. After all, dirty is not a dirty word.
 
 
  
