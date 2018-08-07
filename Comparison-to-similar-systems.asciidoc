@@ -12,7 +12,7 @@ Vast areas of the world are poorly addressed <<farvacque>>. Latitude and longitu
 A single number for this pair of numbers will go a long way toward addressing this problem, and not only. 
 It can be used as a single Post Code or Address in a place where neither exist, and will also make storing and manipulating location information more efficient.
 
-The rest of this document goes over some existing solutions and compares them to our geocode system.
+Now let's go over some existing solutions and compare them to our geocode system.
 
 == How should a geolocation encoding system (geocode) be?
 
