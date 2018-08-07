@@ -47,7 +47,7 @@ The sixth decimal place is worth up to 0.11 m: you can use this for laying out s
 
 The fifth decimal place is worth up to 1.1 m: it distinguishes small trees from each other. Accuracy to this level with commercial GPS units can only be achieved with differential correction.
 
-For geolocation codes, a latitude,longitude pair of numbers up to the 5th decimal place will suffice.
+For geocodes, a latitude,longitude pair of numbers up to the 5th decimal place will suffice.
 
 
 == Geohash
