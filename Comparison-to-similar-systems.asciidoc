@@ -1,6 +1,6 @@
 While we were busy re-inventing the wheel, we did have a look around for other geocode systems and even took a few for a spin.
 
-An Evaluation of Location Encoding Systems
+An Evaluation of Location Encoding Systems - Revisited from <<plus>>
 ==========================================
 :toc:
 :toc-placement: preamble
@@ -254,3 +254,5 @@ receivers, the compact eTrex series, was introduced in 2000". In Wikipedia.
 - [[[plcg]]] Google Maps silently rolls out plus codes, a new addressing system from https://www.geospatialworld.net/blogs/google-maps-plus-codes-addressing-system/
 
 - [[[geoaccuracy]]] How many digits or latitude,longitude https://gis.stackexchange.com/questions/8650/measuring-accuracy-of-latitude-and-longitude
+
+- [[[plus]]] https://github.com/google/open-location-code/wiki/Evaluation-of-Location-Encoding-Systems
