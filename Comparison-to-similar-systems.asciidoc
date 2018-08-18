@@ -1,10 +1,7 @@
 While we were busy re-inventing the wheel, we did have a look around for other geocode systems and even took a few for a spin  - Revisited from <<PlusCodes>>.
 
-An Evaluation of Location Encoding Systems
+Location Encoding Systems Come in Various Forms 
 ==========================================
-:toc:
-:toc-placement: preamble
-:icons:
 
 == Abstract
 
