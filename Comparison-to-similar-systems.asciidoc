@@ -8,9 +8,7 @@ An Evaluation of Location Encoding Systems
 
 == Abstract
 
-Vast areas of the world are poorly addressed <<farvacque>>. Latitude and longitude can identify those locations lacking address attributes, however they are hard to remember and represent a completely different location when their values are swapped, because we can not agree on (latitude,longitude) vs (longitude,latitude) same as we can't agree on almost anything with two choices, case in point driving on the left or the right side of the road.
-A single number for this pair of numbers will go a long way toward addressing this problem, and not only. 
-It can be used as a single Post Code or Address in a place where neither exist, and will also make storing and manipulating location information more efficient. We call this mapping the geocode.
+Encoding geographic coordinates into a string is a trivial thing. Yet, many have attempted to build grid based systems <<geohash>> <<PlusCodes>>, and some even try to make a business for selling these codes <<Zippr>>, <<What3Words>>. The main motivation for all this work, is that Latitude and longitude are not sufficient for identifying a place in both an unambiguous and human friendly way. A single number for this pair of numbers is a more desirable representation, if only it can preserve all the information contained in the original pair, something no encoding system currently achieves. This is our goal.
 
 Now let's go over some existing solutions and compare them to our geocode system.
 
