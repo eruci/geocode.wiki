@@ -13,13 +13,13 @@ Let's go over some existing solutions and compare them to our geocode system.
 
 Generally the requirements for a geocode system are:
 
- * Geocodes must be as short as possible. (to be memorized, or save space when stored in a database.) We believe we have come up with the shortest geocode possible for our use case.
- * A Geocode must preserve the location proximity information of its corresponding latitude,longitude. (To give context, latitude,longitude pairs that are geographically close, should correspond to geocodes with many significant digits in common)
- * A place should have only one geocode. (Obviously)
- * A geocode should represent a unique latitude,longitude pair up to the 5th decimal point.
+ * Geocodes must be as short as possible. (to be memorized, or save space when stored in a database.) 
+ * A Geocode must preserve the location proximity information of its corresponding latitude,longitude. (To give context, latitude,longitude pairs that are geographically close, should correspond to geocodes with many significant digits in common - or with a significant name in common in the case of name based systems)
+ * A latitude,longitude pair should have only one geocode. (Obviously)
+ * A geocode should represent a unique latitude,longitude pair up to the 5th decimal point. (for our purposes)
  * Computing a geocode should not cause loss of information contained in the original latitude,longitude representation.
  * A geocode should represent a point up to an acceptable max error contained in the latitude,longitude representation. (1 meter in our case)
- * There are 513 trillion latitude,longitude points limited to the 5th decimal, if we allow latitude range to be [90.00000,-90.00000] and longitude [180.00000,-180.00000]. That, is the problem space. In theory we can not represent each such point with an alphabet of 36 alphanumeric numbers with less than 10 digits. So, that's what we are aiming for with geocode.
+ * There are 720 trillion latitude,longitude points limited to the 5th decimal, if we allow latitude range to be [90.00000,-90.00000] and longitude [180.00000,-180.00000]. That, is the problem space. In theory we can not represent each such point with an alphabet of 36 alphanumeric numbers with less than 10 digits. So, that's what we are aiming for with geocode.
  * A geocode should be deterministically generated offline via a simple algorithm that can be widely adopted. 
  * Our implementation will prioritize these requirements.
 
