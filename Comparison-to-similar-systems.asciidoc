@@ -24,7 +24,7 @@ Generally the requirements for a geocode system are:
  * Our implementation will prioritize these requirements.
 
 Some implementations also work around requirements such as: "Codes should not contain easily confused characters or generate dirty words in any language"<<PlusCodes>>. 
-We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. 
+We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. The three geoname code is composed of words that are already used as location names worldwide - if some of those words also happen to be swear words in some language, that's not our problem either.
 One can not easily account for all the different nuances of the thousands of human languages and dialects, removing vowels from the alphabet does not remove the possibility of spelling such a word. So, we'll just let them be.
 
 After all, dirty is not a dirty word.
