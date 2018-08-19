@@ -95,92 +95,20 @@ This is clearly a problem, not to mention the fact that the location in question
 MapCode also supports non-ASCII character sets, but that is more a bug than a feature, as this can further enhance the ambiguity of MapCodes.
 
 
-== Open Post Code
 
-Open Post Codes <<openpostcode-site>> can be defined globally or within a containing country
-<<openpostcode>>. 
+== What3words
 
-Open Post Codes decode to an area, and when truncated, expand the area. Open
-Post Codes can be truncated a single character at a time.
+There are a number of companies that attempt to build a business model around licensing a grid system, with what3words being one of the most successful ones. According to public sources they have raised around 20 million dollars in seed funding to develop their system. (see https://en.wikipedia.org/wiki/What3words )
 
-Open Post Codes use a 5x5 grid, meaning that two different codes may be
-closer together than two highly similar codes:
+Quite impressive, considering the fact that you can't really copyright a grid system, since they have been around for a long time. According to their website they use around 40,000 English words to assign a triple word code to grid areas of 3 by 3 meters anywhere in the world (they also name locations in Oceans this way).
+ 
+They seem to apply some sort of on-demand coding, a three word code does not exist until someone submits a coordinate that happens to be in a new grid cell.
 
-.8x, H2, H6 and J2 code locations compared
-image::https://github.com/google/open-location-code/blob/master/docs/images/openpostcode_grid.png[width=404,height=399,align="center"]
+Their system is closed because they plan to make money by telling you that for eg 44.99999,-64.36 is useless.blog.livery, so it is doubtful it will ever gain wide use.
 
-With just two levels , we can see that the cell "H2" (red, upper left of the
-cell marked "H") is next to the cell "8X", but comparatively far from "H6"
-(which is next to "J2").
+There is no geographic proximity for what3word codes, livery.blog.useless in 2000 km away from useless.blog.livery.
 
-Using Open Post Codes for Ireland, "KFLLLRFT" is the house next to
-"JKQQQXPG", but the more similar code "KFPLPX24" is a couple of kilometers
-away.
-
-Open Post Codes have an optional checksum that can be used to distinguish
-the country a code was generated for.
-
-== Natural Area Code
-
-Natural Area Code <<nac-site>> is a proprietary system that requires licenses to use
-<<naclicense>>. The codes are made up of up to three parts, the first
-provides the latitude, the second the longitude and an optional third part
-the altitude as the arctangent of the altitude relative to the Earth's
-radius in a suffix to a code <<nac>>.
-
-Natural Area Codes do not support truncating. Although shorter codes
-represent larger areas, they do not necessarily share a prefix with the
-codes inside them. For example, "J3 RQ" covers the city of Berlin, Germany,
-and contains the code "J39NL RQLLB".
-
-The whitespace in the code is significant and removing it results in an
-invalid code (since it cannot be split into latitude and longitude). The
-codes do not include vowels, but do include "0" and "1" as well as
-characters that are easily confused ("8" and "B").
-
-Natural Area Codes have a discontinuity at longitude 180 and at the poles.
-
-== Maidenhead Locator System (MLS)
-
-Maidenhead Locator System codes explicitly represent areas, and can be
-truncated in a similar way to Open Location Codes. The accuracy and length
-of the codes is similar, but Maidenhead Locator System codes include vowels
-and so the generated codes include words <<mls>>.
-
-Maidenhead Locator System codes are based on an interleaving of latitude and
-longitude, and so are truncatable, and nearby locations have similar codes.
-It is only formally defined to a length of 8 characters.
-
-== Web-based services
-
-There are a variety of web-based services that have recently been created,
-such as link:http://www.mydoorhandle.com[MyDoorHandle],
-link:http://www.what3words.com[What3Words] and link:http://www.zip.pr[Zippr].
-
-These sites provide a code that when entered on their site or used in a URL
-brings up a web page displaying the location. That much is similar to e.g.,
-Geohash, but in contrast to Geohash, codes for a place may not exist until
-someone applies for them. Codes usually represent a point.
-
-The codes may be pseudo-randomly generated and so nearby places may have
-completely different codes. It may be possible for multiple people to apply
-for codes for the same location and for different codes to be generated.
-
-What3words codes use three words to represent 3x3 meter squares. Codes have
-been assigned for all locations on the earth using a proprietary algorithm.
-Single words can be purchased ("OneWord"). In late 2014 an offline SDK was
-announced, although this does not support purchased OneWords.
-
-Making a mistake with a code may simply display somewhere else - for
-example, on What3Words, "banana rabbit monkey" is a location in Argentina,
-"banana monkey rabbit" is in Russia.
-
-Some services charge money either for granting a code, for resolving codes
-or for allowing users to select their own short code.
-
-These systems do not work offline and have a single provider. They appear to
-be more targeted towards being business directories, hosting additional
-information such as contact details, photos etc in addition to the location.
+It is probably due to the limited commercial success of what3words that Google decided to throw its hat in the rink with Plus Codes.
 
 == Plus Codes
 
@@ -201,7 +129,7 @@ Plus codes do address this issue by adding a few more digits to the code, but th
 
 Another issue they also point out is with the non-contiguous character set they use. Manually comparing codes is difficult, as one has to remember whether there are characters between 9 and C in order to tell if 8FV9 is next to 8FVC
 
-The nice thing about plus codes is that they can be encoded and decoded offline and their algorithm is in the public domain. We adopted the same for our geocode system.
+The nice thing about plus codes is that they can be encoded and decoded offline and their algorithm is in the public domain. 
 
 == [Geocode](https://github.com/eruci/geocode/wiki/Geocode)
 Coming soon.
