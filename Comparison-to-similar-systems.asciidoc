@@ -131,6 +131,11 @@ Another issue they also point out is with the non-contiguous character set they 
 
 The nice thing about plus codes is that they can be encoded and decoded offline and their algorithm is in the public domain. 
 
+
+== The list goes on
+
+There is a large number of other location code systems. Some are mentioned in the bibliography at the bottom of the wiki. 
+
 == [Geocode](https://github.com/eruci/geocode/wiki/Geocode)
 Coming soon.
 
