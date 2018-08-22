@@ -15,7 +15,7 @@ Generally the requirements for a geocode system are:
 
  * Geocodes must be as short as possible. (to be memorized, or save space when stored in a database.) 
  * A Geocode must preserve the location proximity information of its corresponding latitude,longitude. (To give context, latitude,longitude pairs that are geographically close, should correspond to geocodes with many significant digits in common - or with a significant name in common in the case of name based systems)
- * A latitude,longitude pair should have only one geocode. (Obviously)
+ * A latitude,longitude pair should have only one geocode, and vice versa. (Obviously)
  * A geocode should represent a unique latitude,longitude pair up to the 5th decimal point. (for our purposes)
  * Computing a geocode should not cause loss of information contained in the original latitude,longitude representation.
  * A geocode should represent a point up to an acceptable max error contained in the latitude,longitude representation. (1 meter in our case)
