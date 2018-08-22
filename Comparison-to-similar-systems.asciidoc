@@ -20,14 +20,14 @@ Generally the requirements for a geocode system are:
  * Computing a geocode should not cause loss of information contained in the original latitude,longitude representation.
  * A geocode should represent a point up to an acceptable max error contained in the latitude,longitude representation. (1 meter in our case)
  * There are 720 trillion latitude,longitude points limited to the 5th decimal, if we allow latitude range to be [90.00000,-90.00000] and longitude [180.00000,-180.00000]. That, is the problem space. In theory we can not represent each such point with an alphabet of 36 alphanumeric numbers with less than 10 digits. So, that's what we are aiming for.
- * A geocode should be deterministically generated offline via a simple algorithm that can be widely adopted. 
- * Our implementation will prioritize these requirements.
+ * A geocode should be deterministically generated offline via a simple algorithm in the public domain that can be widely adopted. 
+ * We will aim for the optimal implementation in terms of speed.
 
 Some implementations also work around requirements such as: "Codes should not contain easily confused characters or generate dirty words in any language"<<PlusCodes>>. 
 We do not take such requirements into serious account. Easily confused characters can be easily distinguished in the online world, and as to the dirty words - we do not care. The three geoname code is composed of words that are already used as location names worldwide - if some of those words also happen to be swear words in some language, that's not our problem either.
 One can not easily account for all the different nuances of the thousands of human languages and dialects, removing vowels from the alphabet does not remove the possibility of spelling such a word. So, we'll just let them be.
 
-After all, dirty is not a dirty word.
+After all, dirty is not such a dirty word.
  
 
 
