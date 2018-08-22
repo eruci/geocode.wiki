@@ -106,9 +106,13 @@ They seem to apply some sort of on-demand coding, a three word code does not exi
 
 Their system is closed because they plan to make money by telling you that for eg 44.99999,-64.36 is useless.blog.livery, so it is doubtful it will ever gain wide use.
 
-There is no geographic proximity for what3word codes, livery.blog.useless in 2000 km away from useless.blog.livery.
+There is no geographic proximity for what3word codes, the grid square next to useless.blog.livery is  lock.accounted.ambulances, and livery.blog.useless in 2000 km away.
 
-It is probably due to the limited commercial success of what3words that Google decided to throw its hat in the rink with Plus Codes.
+Triple Name Geocode solves this problem, with locations close together sharing the first two names, with the first name being the most prominent geoname in the area. And unlike what3words, it is an open system, you do not have to pay a cent to translate between latitude,longitude and triple geoname and back.
+
+What3words commercial appeal is still puzzling to me.
+
+It is probably due to the limited commercial success of what3words that Google decided to throw its hat in the rink with Plus Codes. 
 
 == Plus Codes
 
@@ -131,6 +135,27 @@ Another issue they also point out is with the non-contiguous character set they 
 
 The nice thing about plus codes is that they can be encoded and decoded offline and their algorithm is in the public domain. 
 
+
+== Zippr
+Zippr is a personal location short-code which can be shared with people you know, It is a four character, four number unique identifier such as XYZR1234 for physical locations, used by both merchants and friends alike to deliver a service or find you.
+That's what they say. Now let's have a close look.
+
+This is yet another commercial grid system, which unlike many others that have gone bankrupt in the last few years, is still very much alive.
+
+Apparently Zippr codes are created on-demand - so it is safe to assume that once they run out of 8 digit codes to assign, they will start adding a few more and call it Zippr+ or something like that.
+That might not happen though, because if it does, that would mean Zippr being a smashing commercial success used by hundreds of billions of people..
+
+They aim to make money by licensing their API, which just like what3words, is a non-deterministic mapping of latitude,longitude to an alphanumeric code list, hence you need to use their API exclusively, or you are out of luck. They also sell what they call a premium Zippr code on their website, which is a string you can pick yourself unless it has already been assigned. Sort of a domain name registrar.
+
+According to their FAQ, a premium Zippr is a custom location code that you can request such as VJAY8080. It can be personalized to your name, or consist of letters and numbers of personal significance. However, you cannot create Zipprs which may be four letter dictionary words, too common, or conflict with stock symbols. A code currently being used by another user will not be available. You own your custom code and you can always reuse it to point to another location.
+ 
+So, there you have it. A DNS registry for locations.
+
+Both alphanumeric geocodes and triple name geocodes have little in common with zippr, other than they both map to the same latitude,longitude points.
+
+There is however and option for users to personalize triple name geocodes by reserving an alias on 3geonames.org or geocode.xyz. The alias is simply a custom word that can optionally be used in place of the last word in the tripple.
+
+So, if you live in ROME-OTTAWA-NEWCASTLE you can create an alias for it as  ROME-OTTAWA-ME .
 
 == The list goes on
 
