@@ -153,7 +153,7 @@ So, there you have it. A DNS registry for locations.
 
 Both alphanumeric geocodes and triple name geocodes have little in common with zippr, other than they both map to the same latitude,longitude points.
 
-There is however and option for users to personalize triple name geocodes by reserving an alias on 3geonames.org or geocode.xyz. The alias is simply a custom word that can optionally be used in place of the last word in the tripple.
+There is however an option for users to personalize triple name geocodes by reserving an alias on 3geonames.org or geocode.xyz. The alias is simply a custom word that can optionally be used in place of the third word in the triple.
 
 So, if you live in ROME-OTTAWA-NEWCASTLE you can create an alias for it as  ROME-OTTAWA-ME .
 
@@ -162,7 +162,8 @@ So, if you live in ROME-OTTAWA-NEWCASTLE you can create an alias for it as  ROME
 There is a large number of other location code systems. Some are mentioned in the bibliography at the bottom of the wiki. 
 
 == [Geocode](https://github.com/eruci/geocode/wiki/Geocode)
-Coming soon.
+
+Geocode is an open system for mapping latitude,longitude points to 10 byte alphanumeric strings or 3 geo names. [README](https://github.com/eruci/geocode/blob/master/README.md)
 
 [bibliography]
 == References
