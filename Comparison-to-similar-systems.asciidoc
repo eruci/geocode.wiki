@@ -101,6 +101,8 @@ MapCode also supports non-ASCII character sets, but that is more a bug than a fe
 There are a number of companies that attempt to build a business model around licensing a grid system, with what3words being one of the most successful ones. According to public sources they have raised around 20 million dollars in seed funding to develop their system. (see https://en.wikipedia.org/wiki/What3words )
 
 Quite impressive, considering the fact that you can't really copyright a grid system, since they have been around for a long time. According to their website they use around 40,000 English words to assign a triple word code to grid areas of 3 by 3 meters anywhere in the world (they also name locations in Oceans this way).
+
+"Addressing the world" is their slogan, but a random triple word name can hardly qualify as an address. An address is a textual description of a place in context, such as 34 Squire st, Sackville NB. What3words offers no context whatsoever with their random assignment of words to coordinates.
  
 They seem to apply some sort of on-demand coding, a three word code does not exist until someone submits a coordinate that happens to be in a new grid cell.
 
@@ -122,9 +124,9 @@ Plus Codes are 10 to 11 characters long for a grid accuracy of 14x14 meters. Or 
 They can be shortened by appending the city name next to the code (within 50km of the place), in which case the code becomes 7 characters long plus the length of the city name for the total length of the plus code.
  
 They claim plus codes to be easy to memorize due to the break in the code provided by the plus sign, eg: 42852FW2+RG or 
-852FW2+RG Chatham Islands, New Zealand for  (-43.95296,-176.54867). They also use a 20 letter alphabet avoiding easily confused letters/numbers and letters that could spell out swear words (Thou can't swear on a Google Map!).
+852FW2+RG Chatham Islands, New Zealand for  (-43.95296,-176.54867). They also use a 20 letter alphabet avoiding easily confused letters/numbers and letters that could spell out swear words.
 
-Overall it is a good system, but at 11 digits with 14x14 meter accuracy it does leave some big gaps. While it might be good for identifying football fields and large houses, it might get tricky to telling tiny shacks in the slums from each other.
+Overall it is a good system, but at 11 digits with 14x14 meter accuracy it does leave some big gaps. While it might be good for identifying soccer fields and large houses, it might get tricky to telling tiny shacks in the slums from each other.
 
 After all, such location encoding systems are most useful in the developing world, where most dwellings have less than 14 meters of space between them.
 
@@ -145,7 +147,7 @@ This is yet another commercial grid system, which unlike many others that have g
 Apparently Zippr codes are created on-demand - so it is safe to assume that once they run out of 8 digit codes to assign, they will start adding a few more and call it Zippr+ or something like that.
 That might not happen though, because if it does, that would mean Zippr being a smashing commercial success used by hundreds of billions of people..
 
-They aim to make money by licensing their API, which just like what3words, is a non-deterministic mapping of latitude,longitude to an alphanumeric code list, hence you need to use their API exclusively, or you are out of luck. They also sell what they call a premium Zippr code on their website, which is a string you can pick yourself unless it has already been assigned. Sort of a domain name registrar.
+They aim to make money by licensing their API, which just like what3words, is a non-deterministic mapping of latitude,longitude to an alphanumeric code list, hence you need to use their API exclusively, or you are out of luck. They also sell what they call a premium Zippr code on their website, which is a string you can pick yourself unless it has already been assigned.
 
 According to their FAQ, a premium Zippr is a custom location code that you can request such as VJAY8080. It can be personalized to your name, or consist of letters and numbers of personal significance. However, you cannot create Zipprs which may be four letter dictionary words, too common, or conflict with stock symbols. A code currently being used by another user will not be available. You own your custom code and you can always reuse it to point to another location.
  
@@ -153,9 +155,6 @@ So, there you have it. A DNS registry for locations.
 
 Both alphanumeric geocodes and triple name geocodes have little in common with zippr, other than they both map to the same latitude,longitude points.
 
-There is however an option for users to personalize triple name geocodes by reserving an alias on 3geonames.org or geocode.xyz. The alias is simply a custom word that can optionally be used in place of the third word in the triple.
-
-So, if you live in ROME-OTTAWA-NEWCASTLE you can create an alias for it as  ROME-OTTAWA-ME .
 
 == The list goes on
 
